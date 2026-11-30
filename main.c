@@ -81,6 +81,12 @@ int main(void) {
     RunFSMSelfTest(&SongFSM);
     BP_TurnOnGreenLED();
 
+    // initialize LCD
+    LCD_Init();
+    LCD_FillScreen(LCD_BLACK);
+    LCD_SetTextolor(LCD_CYAN);
+    DisplayPlayer(&SongFSM);
+
     // Configure timer A0 to generate the PWM output.
     InitializeTimerClock(TIMA0,&TimerA0ClockConfig);
     InitializeTimerCompare(TIMA0,&TimerA0TimerConfig);
@@ -116,9 +122,24 @@ int main(void) {
 void DisplayPlayer(const FSMType *FSM) {
     char OutputBuffer[32];
     
+    // song name
     LCD_SetCursor(0, 0);
     LCD_OutString("Song: ")
     snprintf(OutputBuffer, sizeof(OutputBuffer), "%-20.20s", FSM->Song.Name);
+
+    // current note
+    LCD_SetCursor(0, 1);
+    LCD_Outstring(OutputBuffer);
+    snprintf(OutputBuffer, sizeof(OutputBuffer), "%-20.20s", FSM->Song.Notes[FSM->CurNoteIndex.Name]);
+
+    // playback status
+    LCD_SetCursor(0, 2);
+    if (FSM->CurrentState == Start) {
+        LCD_OutString("Status: Playing :)");
+    }
+    else {
+        LCD_OutString("Status: Stopped :(")
+    }
 }
 
 FSMState NextStateAlgorithm(void *FSM) {
