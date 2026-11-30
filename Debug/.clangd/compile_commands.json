@@ -1,0 +1,87 @@
+[
+   {
+      "directory" : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project/Debug",
+      "command"   : "clang++ -I\"C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source/third_party/CMSIS/Core/Include\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source\" -D__MSPM0G3507__ -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/armv7em-ti-none-eabihf/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/clang/22/include\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c\" -xc",
+      "file"      : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project/startup_mspm0g350x_ticlang.c"
+   },
+   {
+      "directory" : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project/Debug",
+      "command"   : "clang++ -I\"C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source/third_party/CMSIS/Core/Include\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source\" -D__MSPM0G3507__ -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/armv7em-ti-none-eabihf/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/clang/22/include\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c\" -xc",
+      "file"      : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project/main.c"
+   },
+   {
+      "directory" : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project/Debug",
+      "command"   : "clang++ -I\"C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source/third_party/CMSIS/Core/Include\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source\" -D__MSPM0G3507__ -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/armv7em-ti-none-eabihf/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/clang/22/include\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c\" -xc",
+      "file"      : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project/FSM.c"
+   },
+   {
+      "directory" : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project/Debug",
+      "command"   : "clang++ -I\"C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source/third_party/CMSIS/Core/Include\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source\" -D__MSPM0G3507__ -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/armv7em-ti-none-eabihf/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/clang/22/include\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c\" -xc",
+      "file"      : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project/PrecalculatedClockCycles.c"
+   },
+   {
+      "directory" : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project/Debug",
+      "command"   : "clang++ -I\"C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source/third_party/CMSIS/Core/Include\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source\" -D__MSPM0G3507__ -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/armv7em-ti-none-eabihf/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/clang/22/include\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c\" -xc",
+      "file"      : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project/test_fsm.c"
+   },
+   {
+      "directory" : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project/Debug",
+      "command"   : "clang++ -I\"C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source/third_party/CMSIS/Core/Include\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source\" -D__MSPM0G3507__ -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/armv7em-ti-none-eabihf/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/clang/22/include\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c\" -xc",
+      "file"      : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/LP_MSPM0G3507/ADC.c"
+   },
+   {
+      "directory" : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project/Debug",
+      "command"   : "clang++ -I\"C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source/third_party/CMSIS/Core/Include\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source\" -D__MSPM0G3507__ -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/armv7em-ti-none-eabihf/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/clang/22/include\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c\" -xc",
+      "file"      : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/LP_MSPM0G3507/LCD.c"
+   },
+   {
+      "directory" : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project/Debug",
+      "command"   : "clang++ -I\"C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source/third_party/CMSIS/Core/Include\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source\" -D__MSPM0G3507__ -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/armv7em-ti-none-eabihf/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/clang/22/include\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c\" -xc",
+      "file"      : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/LP_MSPM0G3507/MKII.c"
+   },
+   {
+      "directory" : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project/Debug",
+      "command"   : "clang++ -I\"C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source/third_party/CMSIS/Core/Include\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source\" -D__MSPM0G3507__ -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/armv7em-ti-none-eabihf/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/clang/22/include\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c\" -xc",
+      "file"      : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/LP_MSPM0G3507/SPI.c"
+   },
+   {
+      "directory" : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project/Debug",
+      "command"   : "clang++ -I\"C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source/third_party/CMSIS/Core/Include\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source\" -D__MSPM0G3507__ -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/armv7em-ti-none-eabihf/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/clang/22/include\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c\" -xc",
+      "file"      : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/LP_MSPM0G3507/bsp.c"
+   },
+   {
+      "directory" : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project/Debug",
+      "command"   : "clang++ -I\"C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source/third_party/CMSIS/Core/Include\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source\" -D__MSPM0G3507__ -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/armv7em-ti-none-eabihf/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/clang/22/include\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c\" -xc",
+      "file"      : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/LP_MSPM0G3507/clock.c"
+   },
+   {
+      "directory" : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project/Debug",
+      "command"   : "clang++ -I\"C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source/third_party/CMSIS/Core/Include\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source\" -D__MSPM0G3507__ -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/armv7em-ti-none-eabihf/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/clang/22/include\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c\" -xc",
+      "file"      : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/LP_MSPM0G3507/i2c.c"
+   },
+   {
+      "directory" : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project/Debug",
+      "command"   : "clang++ -I\"C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source/third_party/CMSIS/Core/Include\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source\" -D__MSPM0G3507__ -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/armv7em-ti-none-eabihf/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/clang/22/include\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c\" -xc",
+      "file"      : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/LP_MSPM0G3507/mspm0g350x_int.c"
+   },
+   {
+      "directory" : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project/Debug",
+      "command"   : "clang++ -I\"C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source/third_party/CMSIS/Core/Include\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source\" -D__MSPM0G3507__ -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/armv7em-ti-none-eabihf/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/clang/22/include\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c\" -xc",
+      "file"      : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/LP_MSPM0G3507/opt3001.c"
+   },
+   {
+      "directory" : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project/Debug",
+      "command"   : "clang++ -I\"C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source/third_party/CMSIS/Core/Include\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source\" -D__MSPM0G3507__ -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/armv7em-ti-none-eabihf/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/clang/22/include\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c\" -xc",
+      "file"      : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/LP_MSPM0G3507/timer.c"
+   },
+   {
+      "directory" : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project/Debug",
+      "command"   : "clang++ -I\"C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source/third_party/CMSIS/Core/Include\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source\" -D__MSPM0G3507__ -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/armv7em-ti-none-eabihf/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/clang/22/include\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c\" -xc",
+      "file"      : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/LP_MSPM0G3507/tmp006.c"
+   },
+   {
+      "directory" : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project/Debug",
+      "command"   : "clang++ -I\"C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/A_Final_Project\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source/third_party/CMSIS/Core/Include\" -I\"C:/ti/mspm0_sdk_2_12_00_08/source\" -D__MSPM0G3507__ -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/armv7em-ti-none-eabihf/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c++/v1\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/lib/clang/22/include\" -isystem\"C:/ti/ccs2100/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/include/c\" -xc",
+      "file"      : "C:/School/Intro to Embedded/workspace_ccstheia/ECE3430_workspace/LP_MSPM0G3507/uart.c"
+   }
+]

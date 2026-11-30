@@ -1,0 +1,219 @@
+#include "FSM.h"
+#include "test_fsm.h"
+#include "PrecalculatedClockCycles.h"
+
+FSMState NextStateAlgorithm(void *FSM);
+
+// Function prototypes
+void UpdateOutput(FSMType *FSM);
+void TimerG12CallbackFunction(void *CallbackObject);
+Callback_s TimerG12 = {(void *) 0,TimerG12CallbackFunction};
+void Group1CallbackFunction(void *CallbackObject);
+Callback_s Group1 = {(void *) 0,Group1CallbackFunction};
+void UpdateLoadVal(GPTIMER_Regs *timer, uint32_t loadValue);
+uint32_t GetLoadForFreq(uint32_t);
+
+#pragma region TimerConfig
+// Global variables for timer configurations.
+// Timer G12 used for Note-Duration interrupt
+Timer_ClockConfig TimerG12ClockConfig =
+{
+ .clockSel = GPTIMER_CLKSEL_BUSCLK_SEL_ENABLE,
+ .divideRatio = GPTIMER_CLKDIV_RATIO_DIV_BY_1,
+ .prescale = 0
+};
+Timer_TimerConfig TimerG12TimerConfig =
+{
+ .period = QUARTER_NOTE_LOAD,
+ .timerMode = (GPTIMER_CTRCTL_CM_DOWN | GPTIMER_CTRCTL_REPEAT_REPEAT_1)
+};
+
+Timer_InterruptConfig TimerG12InterruptConfig =
+{
+    .imask = GPTIMER_CPU_INT_IMASK_Z_SET,   // interrupt on the Zero event
+    .priority = 1,
+    .IRQnum = TIMG12_INT_IRQn
+};
+
+//TimerA0 for Buzzer Tone PWM
+Timer_ClockConfig TimerA0ClockConfig =
+{
+ .clockSel = GPTIMER_CLKSEL_BUSCLK_SEL_ENABLE,
+ .divideRatio = GPTIMER_CLKDIV_RATIO_DIV_BY_1,
+ .prescale = 31
+};
+Timer_TimerConfig TimerA0TimerConfig =
+{
+ .period = 0, //This will be changed for each note.
+ .timerMode = (GPTIMER_CTRCTL_CM_DOWN | GPTIMER_CTRCTL_REPEAT_REPEAT_1)
+};
+// Timer 6 used to produce PWM on LED2. LED2 red RGB output is PB26,
+// connected to Timer G6, capture/compare register C0 (mode 5)
+Timer_PWMConfig TimerA0PWMConfig =
+{
+ .index = PB4INDEX, //Buzzer launchpad pin
+ .iomuxMode = (IOMUX_PINCM_PC_CONNECTED | IOMUX_MODE5),
+ .ccr = 2,
+ .ccpd = GPTIMER_CCPD_C0CCP2_OUTPUT, //Ensure this is correct. CHECKK
+ .ccctl = GPTIMER_CCCTL_23_COC_COMPARE,
+ .octl = GPTIMER_OCTL_23_CCPO_FUNCVAL,
+ .ccact = (GPTIMER_CCACT_23_CDACT_CCP_LOW | GPTIMER_CCACT_23_LACT_CCP_HIGH),
+ .duty = 0, //This will change between 0 and 50.
+};
+#pragma endregion TimerConfig
+
+int main(void) {
+    Song happyBirthday = {"Happy Birthday", HappyBirthday, sizeof(HappyBirthday) / sizeof(Note)}; //Ignore warning
+
+    FSMType SongFSM = {
+        INACTIVE, INACTIVE, Stop, 0, happyBirthday, 0, happyBirthday.Notes[0].Length, NextStateAlgorithm
+    };
+
+    Group1.CallbackObject = (void *) &SongFSM;
+    TimerG12.CallbackObject = (void *) &SongFSM;
+
+    InitializeLaunchpad(CLOCK_FREQUENCY);
+    InitializeBoosterpack(CLOCK_FREQUENCY);
+
+    RunFSMSelfTest(&SongFSM);
+    BP_TurnOnGreenLED();
+
+    // Configure timer A0 to generate the PWM output.
+    InitializeTimerClock(TIMA0,&TimerA0ClockConfig);
+    InitializeTimerCompare(TIMA0,&TimerA0TimerConfig);
+    InitializeTimerPWM(TIMA0,&TimerA0PWMConfig);
+    UpdateLoadVal(TIMA0, GetLoadForFreq(SongFSM.Song.Notes[0].Freq)); //Do this so first note lo
+    EnableTimer(TIMA0);
+
+    // Configure timer G12 to use for the time delay.
+    __disable_irq();
+    //TIMER INTERRUPTS
+    InitializeTimerClock(TIMG12,&TimerG12ClockConfig);
+    InitializeTimerCompare(TIMG12,&TimerG12TimerConfig);
+    InitializeTimerInterrupt(TIMG12,&TimerG12InterruptConfig); //Priority 1
+    EnableTimer(TIMG12);
+
+    BP_S1_PORT->POLARITY15_0 |= GPIO_POLARITY15_0_DIO11_FALL;    // Falling-edge interrupt
+    BP_S1_PORT->CPU_INT.ICLR |= BP_S1_MASK;            // Clear interrupt bit
+    BP_S1_PORT->CPU_INT.IMASK |= BP_S1_MASK;           // Enable the S1 interrupt.
+    BP_S2_PORT->POLARITY15_0 |= GPIO_POLARITY15_0_DIO12_FALL;
+    BP_S2_PORT->CPU_INT.ICLR |= BP_S2_MASK;
+    BP_S2_PORT->CPU_INT.IMASK |= BP_S2_MASK;
+    __NVIC_EnableIRQ(S1_INTERRUPT);
+    __NVIC_SetPriority(S1_INTERRUPT, 2); //Priotity 2
+    __NVIC_EnableIRQ(S2_INTERRUPT);
+    __NVIC_SetPriority(S2_INTERRUPT, 3); //Priority 3
+    __enable_irq();
+
+    while (1) {
+        __WFI(); // wait for interrupt
+    }
+}
+
+FSMState NextStateAlgorithm(void *FSM) {
+    FSMType * FSM_l = (FSMType *) FSM;
+    FSMState NextState = FSM_l->CurrentState;
+    
+    switch (FSM_l->CurrentState) {
+        case Start:
+            if (FSM_l->CurrentInputS2)
+                NextState = Stop;
+            else
+                NextState = Start;
+            break;
+        case Stop:
+            if (FSM_l->CurrentInputS1 && !FSM_l->CurrentInputS2) {
+                NextState = Start;
+            }
+            else
+                NextState = Stop;
+            break;
+    }
+    return NextState;
+}
+
+void Group1CallbackFunction(void *CallbackObject)
+{
+    FSMType *FSM = (FSMType *)CallbackObject;
+
+    uint32_t S1S2_IIDXValue = BP_S1_PORT->CPU_INT.IIDX; //These should be the same now
+
+    if (S1S2_IIDXValue == (BP_S1_PIN+1)) {
+        FSM->CurrentInputS1 = true;
+    }
+    else
+    if (S1S2_IIDXValue == (BP_S2_PIN + 1)) {
+        FSM->CurrentInputS2 = true;
+    }
+    FSM->CurrentState = NextStateAlgorithm((void*)FSM);
+    FSM->CurrentInputS1 = false;
+    FSM->CurrentInputS2 = false;
+}
+
+void TimerG12CallbackFunction(void *CallbackObject)
+{
+    if (TIMG12->CPU_INT.IIDX == GPTIMER_CPU_INT_IIDX_STAT_Z) {
+        UpdateOutput((FSMType *)CallbackObject);
+    }
+}
+
+void UpdateOutput(FSMType *FSM)
+{
+    if (FSM->CurrentState == Start) {
+        FSM->CurNoteTimeLeft--;
+        if (FSM->CurNoteTimeLeft == 0) {
+            FSM->CurNoteIndex++;
+            BP_ToggleGreenLED();
+            if (FSM->CurNoteIndex == FSM->Song.Length) {
+                FSM->CurNoteIndex = 0;
+            }
+            FSM->CurNoteTimeLeft = FSM->Song.Notes[FSM->CurNoteIndex].Length;
+            UpdateLoadVal(TIMA0, GetLoadForFreq(FSM->Song.Notes[FSM->CurNoteIndex].Freq));
+            
+        }
+        TimerA0PWMConfig.duty = 50;
+        UpdateDutyCycle(TIMA0, &TimerA0PWMConfig);
+    }
+    else {
+        TimerA0PWMConfig.duty = 0;
+        UpdateDutyCycle(TIMA0, &TimerA0PWMConfig);
+        BP_TurnOnGreenLED();
+    }
+    
+}
+
+void UpdateLoadVal(GPTIMER_Regs *timer, uint32_t loadValue) {
+    timer->COUNTERREGS.LOAD = loadValue;
+}
+
+uint32_t GetLoadForFreq(uint32_t freq) {
+    switch (freq) {
+    case (NOTE_C4 ):
+        return loads[0];
+    case (NOTE_CS4):
+        return loads[1];
+    case (NOTE_D4 ):
+        return loads[2];
+    case (NOTE_DS4):
+        return loads[3];
+    case (NOTE_E4 ):
+        return loads[4];
+    case (NOTE_F4 ):
+        return loads[5];
+    case (NOTE_FS4):
+        return loads[6];
+    case (NOTE_G4 ):
+        return loads[7];
+    case (NOTE_GS4):
+        return loads[8];
+    case (NOTE_A4 ):
+        return loads[9];
+    case (NOTE_AS4):
+        return loads[10];
+    case (NOTE_B4 ):
+        return loads[11];
+    case (NOTE_C5 ):
+        return loads[12];
+    }
+    return 0;
+}
