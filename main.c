@@ -13,8 +13,12 @@ Callback_s Group1 = {(void *) 0,Group1CallbackFunction};
 void UpdateLoadVal(GPTIMER_Regs *timer, uint32_t loadValue);
 uint32_t GetLoadForFreq(uint32_t);
 
+// global variable for ______ for joystick interurpt callback function
+Callback_s TimerG8 = {(void *) 0, RecordSample};
+
 // new prototype for music_player
-void DisplayPlayer(const FSMType *FSM)
+void DisplayPlayer(const FSMType *FSM);
+void RecordSample(void *CallbackObject);
 
 #pragma region TimerConfig
 // Global variables for timer configurations.
@@ -63,6 +67,36 @@ Timer_PWMConfig TimerA0PWMConfig =
  .ccact = (GPTIMER_CCACT_23_CDACT_CCP_LOW | GPTIMER_CCACT_23_LACT_CCP_HIGH),
  .duty = 0, //This will change between 0 and 50.
 };
+
+// TimerG8 to generate the joystick sample interrupt
+Timer_ClockConfig TimerG8ClockConfig = 
+{
+    .clockSel = GPTIMER_CLKSEL_BUSCLK_SEL_ENABLE,
+    .divideRatio = GPTIMER_CLKDIV_RATIO_DIV_BY_1,
+    .prescale = 31 // convenient 1 microsecond per tick
+};
+
+Timer_TimerConfig TimerG8TimerConfig = 
+{
+    .period = 19999, // 20ms period
+    .timerMode = (GPTIMER_CTRCTL_CM_DOWN | GPTIMER_CTRCTL_REPEAT_REPEAT_1)
+};
+
+Timer_InterruptConfig TimerG8InterruptConfig = 
+{
+    .imask = GPTIMER_CPU_INT_IMASK_Z_SET,
+    .priority = 2, // so this has lower priority than note duration interrupt
+    .IRQnum = TIMG8_INT_IRQn
+};
+
+ADC_Config JoystickADCConfig = 
+{
+    .channel = 2,
+    .reference = ADCVREF_VDDA,
+    .ClockFrequency = 32000000
+};
+
+
 #pragma endregion TimerConfig
 
 int main(void) {
@@ -141,6 +175,16 @@ void DisplayPlayer(const FSMType *FSM) {
         LCD_OutString("Status: Stopped :(")
     }
 }
+
+
+
+
+// notes for joystick:
+//      Vertical movement (Y) is J3.26 on boosterpack, PA18 on launcpad
+//      Horizontal movement (X) is J1.2 on boosterpack, PA25 on launchpad. Use either G12 or A0 timer
+
+
+
 
 FSMState NextStateAlgorithm(void *FSM) {
     FSMType * FSM_l = (FSMType *) FSM;
