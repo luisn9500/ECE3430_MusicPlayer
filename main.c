@@ -13,6 +13,9 @@ Callback_s Group1 = {(void *) 0,Group1CallbackFunction};
 void UpdateLoadVal(GPTIMER_Regs *timer, uint32_t loadValue);
 uint32_t GetLoadForFreq(uint32_t);
 
+// new prototype for music_player
+void DisplayPlayer(const FSMType *FSM)
+
 #pragma region TimerConfig
 // Global variables for timer configurations.
 // Timer G12 used for Note-Duration interrupt
@@ -108,6 +111,14 @@ int main(void) {
     while (1) {
         __WFI(); // wait for interrupt
     }
+}
+
+void DisplayPlayer(const FSMType *FSM) {
+    char OutputBuffer[32];
+    
+    LCD_SetCursor(0, 0);
+    LCD_OutString("Song: ")
+    snprintf(OutputBuffer, sizeof(OutputBuffer), "%-20.20s", FSM->Song.Name);
 }
 
 FSMState NextStateAlgorithm(void *FSM) {
