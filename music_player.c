@@ -9,16 +9,16 @@ void DisplayPlayer(const FSMType *FSM) {
     LCD_SetCursor(0, 0);
     LCD_OutString("Song: ");
     snprintf(OutputBuffer, sizeof(OutputBuffer), "%-20.20s", FSM->Song.Name);
-
-    // current note
     LCD_SetCursor(0, 1);
     LCD_OutString(OutputBuffer);
-    snprintf(OutputBuffer, sizeof(OutputBuffer), "%-20.20s", FSM->Song.Notes[FSM->CurNoteIndex].Name);
 
-    // playback status
-    LCD_SetCursor(0, 2);
-    LCD_OutString(OutputBuffer);
+    //current note
+    snprintf(OutputBuffer, sizeof(OutputBuffer), "Note: %-20.20s", FSM->Song.Notes[FSM->CurNoteIndex].Name);
     LCD_SetCursor(0, 3);
+    LCD_OutString(OutputBuffer);
+    
+    //playback statuys
+    LCD_SetCursor(0, 5);
     if (FSM->CurrentState == Start) {
         LCD_OutString("Status: Playing :)");
     }
