@@ -12,6 +12,7 @@ C_SRCS += \
 ../FSM.c \
 ../PrecalculatedClockCycles.c \
 ../main.c \
+../music_player.c \
 ../startup_mspm0g350x_ticlang.c \
 ../test_fsm.c 
 
@@ -19,6 +20,7 @@ C_DEPS += \
 ./FSM.d \
 ./PrecalculatedClockCycles.d \
 ./main.d \
+./music_player.d \
 ./startup_mspm0g350x_ticlang.d \
 ./test_fsm.d 
 
@@ -26,6 +28,7 @@ OBJS += \
 ./FSM.o \
 ./PrecalculatedClockCycles.o \
 ./main.o \
+./music_player.o \
 ./startup_mspm0g350x_ticlang.o \
 ./test_fsm.o 
 
@@ -33,6 +36,7 @@ OBJS__QUOTED += \
 "FSM.o" \
 "PrecalculatedClockCycles.o" \
 "main.o" \
+"music_player.o" \
 "startup_mspm0g350x_ticlang.o" \
 "test_fsm.o" 
 
@@ -40,6 +44,7 @@ C_DEPS__QUOTED += \
 "FSM.d" \
 "PrecalculatedClockCycles.d" \
 "main.d" \
+"music_player.d" \
 "startup_mspm0g350x_ticlang.d" \
 "test_fsm.d" 
 
@@ -47,6 +52,7 @@ C_SRCS__QUOTED += \
 "../FSM.c" \
 "../PrecalculatedClockCycles.c" \
 "../main.c" \
+"../music_player.c" \
 "../startup_mspm0g350x_ticlang.c" \
 "../test_fsm.c" 
 

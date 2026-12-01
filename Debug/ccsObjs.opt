@@ -1,6 +1,7 @@
 "./FSM.o"
 "./PrecalculatedClockCycles.o"
 "./main.o"
+"./music_player.o"
 "./startup_mspm0g350x_ticlang.o"
 "./test_fsm.o"
 "./LP_MSPM0G3507/ADC.o"

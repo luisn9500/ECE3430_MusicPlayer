@@ -37,7 +37,7 @@ main.o: ../main.c ../FSM.h \
  ../PrecalculatedClockCycles.h ../../LP_MSPM0G3507/ADC.h \
  ../../LP_MSPM0G3507/LCD.h ../../LP_MSPM0G3507/bsp.h \
  ../../LP_MSPM0G3507/clock.h \
- ../../LP_MSPM0G3507/SPI.h
+ ../../LP_MSPM0G3507/SPI.h ../music_player.h
 ../FSM.h:
 C:/ti/mspm0_sdk_2_12_00_08/source/ti/devices/msp/msp.h:
 C:/ti/mspm0_sdk_2_12_00_08/source/ti/devices/DeviceFamily.h:
@@ -83,3 +83,4 @@ C:/ti/mspm0_sdk_2_12_00_08/source/ti/devices/msp/peripherals/m0p/sysctl/hw_sysct
 ../../LP_MSPM0G3507/bsp.h:
 ../../LP_MSPM0G3507/clock.h:
 ../../LP_MSPM0G3507/SPI.h:
+../music_player.h:

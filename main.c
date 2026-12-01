@@ -7,6 +7,7 @@
 #include <ti/devices/msp/msp.h>
 #include "../LP_MSPM0G3507/bsp.h" 
 #include <stdio.h> // for snprintf
+#include "music_player.h" // new file
 
 FSMState NextStateAlgorithm(void *FSM);
 
@@ -18,6 +19,9 @@ void Group1CallbackFunction(void *CallbackObject);
 Callback_s Group1 = {(void *) 0,Group1CallbackFunction};
 void UpdateLoadVal(GPTIMER_Regs *timer, uint32_t loadValue);
 uint32_t GetLoadForFreq(uint32_t);
+
+// flag to tell main when scrren needs updated
+volatile uint32_t DisplayUpdateNeeded = 1;
 
 // function prototype for joystick interrupt callback object
 // void RecordSample(void *CallbackObject);
@@ -119,6 +123,8 @@ int main(void) {
         INACTIVE, INACTIVE, Stop, 0, happyBirthday, 0, happyBirthday.Notes[0].Length, NextStateAlgorithm
     };
 
+    FSMType DisplaySnapshot; // will be same as SongFSM
+
     Group1.CallbackObject = (void *) &SongFSM;
     TimerG12.CallbackObject = (void *) &SongFSM;
 
@@ -168,35 +174,22 @@ int main(void) {
     __enable_irq();
 
     while (1) {
-        __WFI(); // wait for interrupt
+        __disable_irq();
+
+        if (DisplayUpdateNeeded) {
+            DisplaySnapshot = SongFSM;
+            DisplayUpdateNeeded = 0;
+
+            __enable_irq();
+
+            DisplayPlayer(&DisplaySnapshot);
+        }
+        else {
+            __WFI(); // wait for interrupt
+            __enable_irq();
+        }
     }
 }
-
-void DisplayPlayer(const FSMType *FSM) {
-    char OutputBuffer[32];
-    
-    // song name
-    LCD_SetCursor(0, 0);
-    LCD_OutString("Song: ");
-    snprintf(OutputBuffer, sizeof(OutputBuffer), "%-20.20s", FSM->Song.Name);
-
-    // current note
-    LCD_SetCursor(0, 1);
-    LCD_OutString(OutputBuffer);
-    snprintf(OutputBuffer, sizeof(OutputBuffer), "%-20.20s", FSM->Song.Notes[FSM->CurNoteIndex].Name);
-
-    // playback status
-    LCD_SetCursor(0, 2);
-    if (FSM->CurrentState == Start) {
-        LCD_OutString("Status: Playing :)");
-    }
-    else {
-        LCD_OutString("Status: Stopped :(");
-    }
-}
-
-
-
 
 // notes for joystick:
 //      Vertical movement (Y) is J3.26 on boosterpack, PA18 on launcpad
@@ -248,6 +241,8 @@ void Group1CallbackFunction(void *CallbackObject)
     FSM->CurrentState = NextStateAlgorithm((void*)FSM);
     FSM->CurrentInputS1 = false;
     FSM->CurrentInputS2 = false;
+
+    DisplayUpdateNeeded = 1; // to request a display pudate when a button is pressed
 }
 
 void TimerG12CallbackFunction(void *CallbackObject)
@@ -269,6 +264,8 @@ void UpdateOutput(FSMType *FSM)
             }
             FSM->CurNoteTimeLeft = FSM->Song.Notes[FSM->CurNoteIndex].Length;
             UpdateLoadVal(TIMA0, GetLoadForFreq(FSM->Song.Notes[FSM->CurNoteIndex].Freq));
+
+            DisplayUpdateNeeded = 1; // refresh current note when we change notes
             
         }
         TimerA0PWMConfig.duty = 50;
