@@ -29,8 +29,23 @@ void DisplayPlayer(const FSMType *FSM) {
 
 void DisplayJoystick(uint32_t value) {
     char OutputBuffer[32];
+    const char *direction;
 
-    snprintf(OutputBuffer, sizeof(OutputBuffer), "Joystick Value: %-4u", value);
     LCD_SetCursor(0, 7);
+
+    // We expected "center" to hover around 2048. Through testing, 
+    // we found that it went as low as 1990 and as high as 2070, 
+    // so we added some padding so that center is a range and not just a value.
+    if (value < 1800) {
+        direction = "Left";
+    }
+    else if (value > 2200) {
+        direction = "Right";
+    }
+    else {
+        direction = "Center";
+    }
+
+    snprintf(OutputBuffer, sizeof(OutputBuffer), "Joystick: %-6s", direction);
     LCD_OutString(OutputBuffer);
 }
