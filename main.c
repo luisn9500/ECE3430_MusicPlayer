@@ -1,6 +1,8 @@
 #include "FSM.h"
 #include "test_fsm.h"
 #include "PrecalculatedClockCycles.h"
+#include "../LP_MSPM0G3507/ADC.h"
+#include "../LP_MSPM0G3507/LCD.h"
 
 FSMState NextStateAlgorithm(void *FSM);
 
@@ -13,12 +15,14 @@ Callback_s Group1 = {(void *) 0,Group1CallbackFunction};
 void UpdateLoadVal(GPTIMER_Regs *timer, uint32_t loadValue);
 uint32_t GetLoadForFreq(uint32_t);
 
+// function prototype for joystick interrupt callback object
+void RecordSample(void *CallbackObject);
+
 // global variable for ______ for joystick interurpt callback function
 Callback_s TimerG8 = {(void *) 0, RecordSample};
 
 // new prototype for music_player
 void DisplayPlayer(const FSMType *FSM);
-void RecordSample(void *CallbackObject);
 
 #pragma region TimerConfig
 // Global variables for timer configurations.
@@ -96,6 +100,8 @@ ADC_Config JoystickADCConfig =
     .ClockFrequency = 32000000
 };
 
+
+// look at this whole section a bit more
 volatile uint32_t Recording = FALSE;
 volatile uint32_t SampleIndex = 0;
 uint16_t RecordedMovement[] // look at this more?
@@ -114,6 +120,7 @@ int main(void) {
 
     InitializeLaunchpad(CLOCK_FREQUENCY);
     InitializeBoosterpack(CLOCK_FREQUENCY);
+    InitializeADC(ADC0, &JoystickADCConfig);
 
     RunFSMSelfTest(&SongFSM);
     BP_TurnOnGreenLED();
@@ -138,6 +145,11 @@ int main(void) {
     InitializeTimerCompare(TIMG12,&TimerG12TimerConfig);
     InitializeTimerInterrupt(TIMG12,&TimerG12InterruptConfig); //Priority 1
     EnableTimer(TIMG12);
+
+    InitializeTimerClock(TIMG8, &TimerG8ClockConfig);
+    InitializeTimerCompare(TIMG8, &TimerG8TimerConfig);
+    InitializeTimerInterrupt(TIMG8, &TimerG8InterruptConfig); // priority 2
+    EnableTimer(TIMG8);
 
     BP_S1_PORT->POLARITY15_0 |= GPIO_POLARITY15_0_DIO11_FALL;    // Falling-edge interrupt
     BP_S1_PORT->CPU_INT.ICLR |= BP_S1_MASK;            // Clear interrupt bit
