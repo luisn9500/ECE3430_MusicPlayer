@@ -3,6 +3,10 @@
 #include "PrecalculatedClockCycles.h"
 #include "../LP_MSPM0G3507/ADC.h"
 #include "../LP_MSPM0G3507/LCD.h"
+#include "../LP_MSPM0G3507/MKII.h"
+#include <ti/devices/msp/msp.h>
+#include "../LP_MSPM0G3507/bsp.h" 
+#include <stdio.h> // for snprintf
 
 FSMState NextStateAlgorithm(void *FSM);
 
@@ -16,10 +20,10 @@ void UpdateLoadVal(GPTIMER_Regs *timer, uint32_t loadValue);
 uint32_t GetLoadForFreq(uint32_t);
 
 // function prototype for joystick interrupt callback object
-void RecordSample(void *CallbackObject);
+// void RecordSample(void *CallbackObject);
 
 // global variable for ______ for joystick interurpt callback function
-Callback_s TimerG8 = {(void *) 0, RecordSample};
+// Callback_s TimerG8 = {(void *) 0, RecordSample};
 
 // new prototype for music_player
 void DisplayPlayer(const FSMType *FSM);
@@ -101,10 +105,10 @@ ADC_Config JoystickADCConfig =
 };
 
 
-// look at this whole section a bit more
-volatile uint32_t Recording = FALSE;
-volatile uint32_t SampleIndex = 0;
-uint16_t RecordedMovement[] // look at this more?
+// // look at this whole section a bit more
+// volatile uint32_t Recording = FALSE;
+// volatile uint32_t SampleIndex = 0;
+// uint16_t RecordedMovement[] // look at this more?
 
 #pragma endregion TimerConfig
 
@@ -128,7 +132,7 @@ int main(void) {
     // initialize LCD
     LCD_Init();
     LCD_FillScreen(LCD_BLACK);
-    LCD_SetTextolor(LCD_CYAN);
+    LCD_SetTextColor(LCD_CYAN);
     DisplayPlayer(&SongFSM);
 
     // Configure timer A0 to generate the PWM output.
@@ -146,10 +150,10 @@ int main(void) {
     InitializeTimerInterrupt(TIMG12,&TimerG12InterruptConfig); //Priority 1
     EnableTimer(TIMG12);
 
-    InitializeTimerClock(TIMG8, &TimerG8ClockConfig);
-    InitializeTimerCompare(TIMG8, &TimerG8TimerConfig);
-    InitializeTimerInterrupt(TIMG8, &TimerG8InterruptConfig); // priority 2
-    EnableTimer(TIMG8);
+    // InitializeTimerClock(TIMG8, &TimerG8ClockConfig);
+    // InitializeTimerCompare(TIMG8, &TimerG8TimerConfig);
+    // InitializeTimerInterrupt(TIMG8, &TimerG8InterruptConfig); // priority 2
+    // EnableTimer(TIMG8);
 
     BP_S1_PORT->POLARITY15_0 |= GPIO_POLARITY15_0_DIO11_FALL;    // Falling-edge interrupt
     BP_S1_PORT->CPU_INT.ICLR |= BP_S1_MASK;            // Clear interrupt bit
@@ -173,13 +177,13 @@ void DisplayPlayer(const FSMType *FSM) {
     
     // song name
     LCD_SetCursor(0, 0);
-    LCD_OutString("Song: ")
+    LCD_OutString("Song: ");
     snprintf(OutputBuffer, sizeof(OutputBuffer), "%-20.20s", FSM->Song.Name);
 
     // current note
     LCD_SetCursor(0, 1);
-    LCD_Outstring(OutputBuffer);
-    snprintf(OutputBuffer, sizeof(OutputBuffer), "%-20.20s", FSM->Song.Notes[FSM->CurNoteIndex.Name]);
+    LCD_OutString(OutputBuffer);
+    snprintf(OutputBuffer, sizeof(OutputBuffer), "%-20.20s", FSM->Song.Notes[FSM->CurNoteIndex].Name);
 
     // playback status
     LCD_SetCursor(0, 2);
@@ -187,7 +191,7 @@ void DisplayPlayer(const FSMType *FSM) {
         LCD_OutString("Status: Playing :)");
     }
     else {
-        LCD_OutString("Status: Stopped :(")
+        LCD_OutString("Status: Stopped :(");
     }
 }
 
@@ -198,13 +202,13 @@ void DisplayPlayer(const FSMType *FSM) {
 //      Vertical movement (Y) is J3.26 on boosterpack, PA18 on launcpad
 //      Horizontal movement (X) is J1.2 on boosterpack, PA25 on launchpad. Use either G12 or A0 timer
 
-void RecordSample(void *CallbackObject) {
-    if ((TIMG8->CPU_INT.IIDX == GPTIMER_CPU_INT_IIDX_STAT_Z) && Recording) {
-        RecordedMovement[SampleIndex] = ReadADC(ADC0);
-        SampleIndex++;
+// void RecordSample(void *CallbackObject) {
+//     if ((TIMG8->CPU_INT.IIDX == GPTIMER_CPU_INT_IIDX_STAT_Z) && Recording) {
+//         RecordedMovement[SampleIndex] = ReadADC(ADC0);
+//         SampleIndex++;
         
-    }
-}
+//     }
+// }
 
 FSMState NextStateAlgorithm(void *FSM) {
     FSMType * FSM_l = (FSMType *) FSM;
