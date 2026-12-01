@@ -26,3 +26,11 @@ void DisplayPlayer(const FSMType *FSM) {
         LCD_OutString("Status: Stopped :(");
     }
 }
+
+void DisplayJoystick(uint32_t value) {
+    char OutputBuffer[32];
+
+    snprintf(OutputBuffer, sizeof(OutputBuffer), "Joystick Value: %-4u", value);
+    LCD_SetCursor(0, 7);
+    LCD_OutString(OutputBuffer);
+}

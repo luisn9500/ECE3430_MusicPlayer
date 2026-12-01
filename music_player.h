@@ -3,5 +3,6 @@
 #include "FSM.h"
 
 void PlayerDisplay(const FSMType *FSM);
+void DisplayJoystick(uint32_t value);
 
 #endif

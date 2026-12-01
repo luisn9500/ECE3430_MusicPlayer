@@ -23,17 +23,21 @@ uint32_t GetLoadForFreq(uint32_t);
 // flag to tell main when scrren needs updated
 volatile uint32_t DisplayUpdateNeeded = 1;
 
+// ranging from 0 to 4096 to show joystick position
+volatile uint32_t JoystickVal = 0;
+
 // function prototype for joystick interrupt callback object
-// void RecordSample(void *CallbackObject);
+void RecordSample(void *CallbackObject);
 
 // global variable for ______ for joystick interurpt callback function
-// Callback_s TimerG8 = {(void *) 0, RecordSample};
+Callback_s TimerG8 = {(void *) 0, RecordSample};
 
 // new prototype for music_player
 void DisplayPlayer(const FSMType *FSM);
 
 #pragma region TimerConfig
 // Global variables for timer configurations.
+
 // Timer G12 used for Note-Duration interrupt
 Timer_ClockConfig TimerG12ClockConfig =
 {
@@ -54,7 +58,7 @@ Timer_InterruptConfig TimerG12InterruptConfig =
     .IRQnum = TIMG12_INT_IRQn
 };
 
-//TimerA0 for Buzzer Tone PWM
+// TimerA0 for Buzzer Tone PWM
 Timer_ClockConfig TimerA0ClockConfig =
 {
  .clockSel = GPTIMER_CLKSEL_BUSCLK_SEL_ENABLE,
@@ -70,14 +74,14 @@ Timer_TimerConfig TimerA0TimerConfig =
 // connected to Timer G6, capture/compare register C0 (mode 5)
 Timer_PWMConfig TimerA0PWMConfig =
 {
- .index = PB4INDEX, //Buzzer launchpad pin
+ .index = PB4INDEX, // Buzzer launchpad pin
  .iomuxMode = (IOMUX_PINCM_PC_CONNECTED | IOMUX_MODE5),
  .ccr = 2,
- .ccpd = GPTIMER_CCPD_C0CCP2_OUTPUT, //Ensure this is correct. CHECKK
+ .ccpd = GPTIMER_CCPD_C0CCP2_OUTPUT,
  .ccctl = GPTIMER_CCCTL_23_COC_COMPARE,
  .octl = GPTIMER_OCTL_23_CCPO_FUNCVAL,
  .ccact = (GPTIMER_CCACT_23_CDACT_CCP_LOW | GPTIMER_CCACT_23_LACT_CCP_HIGH),
- .duty = 0, //This will change between 0 and 50.
+ .duty = 0, // This will change between 0 and 50.
 };
 
 // TimerG8 to generate the joystick sample interrupt
@@ -124,6 +128,7 @@ int main(void) {
     };
 
     FSMType DisplaySnapshot; // will be same as SongFSM
+    uint32_t JoystickSnapshot; // joystcik value to be displayed on LCD
 
     Group1.CallbackObject = (void *) &SongFSM;
     TimerG12.CallbackObject = (void *) &SongFSM;
@@ -156,10 +161,10 @@ int main(void) {
     InitializeTimerInterrupt(TIMG12,&TimerG12InterruptConfig); //Priority 1
     EnableTimer(TIMG12);
 
-    // InitializeTimerClock(TIMG8, &TimerG8ClockConfig);
-    // InitializeTimerCompare(TIMG8, &TimerG8TimerConfig);
-    // InitializeTimerInterrupt(TIMG8, &TimerG8InterruptConfig); // priority 2
-    // EnableTimer(TIMG8);
+    InitializeTimerClock(TIMG8, &TimerG8ClockConfig);
+    InitializeTimerCompare(TIMG8, &TimerG8TimerConfig);
+    InitializeTimerInterrupt(TIMG8, &TimerG8InterruptConfig); // priority 2
+    EnableTimer(TIMG8);
 
     BP_S1_PORT->POLARITY15_0 |= GPIO_POLARITY15_0_DIO11_FALL;    // Falling-edge interrupt
     BP_S1_PORT->CPU_INT.ICLR |= BP_S1_MASK;            // Clear interrupt bit
@@ -178,11 +183,13 @@ int main(void) {
 
         if (DisplayUpdateNeeded) {
             DisplaySnapshot = SongFSM;
+            JoystickSnapshot = JoystickVal;
             DisplayUpdateNeeded = 0;
 
             __enable_irq();
 
             DisplayPlayer(&DisplaySnapshot);
+            DisplayJoystick(JoystickSnapshot);
         }
         else {
             __WFI(); // wait for interrupt
@@ -195,13 +202,23 @@ int main(void) {
 //      Vertical movement (Y) is J3.26 on boosterpack, PA18 on launcpad
 //      Horizontal movement (X) is J1.2 on boosterpack, PA25 on launchpad. Use either G12 or A0 timer
 
-// void RecordSample(void *CallbackObject) {
-//     if ((TIMG8->CPU_INT.IIDX == GPTIMER_CPU_INT_IIDX_STAT_Z) && Recording) {
-//         RecordedMovement[SampleIndex] = ReadADC(ADC0);
-//         SampleIndex++;
-        
-//     }
-// }
+void RecordSample(void *CallbackObject) {
+    static uint32_t JoystickIsReading = 0; // keep value between interrupts
+
+    if ((TIMG8->CPU_INT.IIDX == GPTIMER_CPU_INT_IIDX_STAT_Z)) {
+        if (JoystickIsReading) {
+            if (!ADCResultReady(ADC0)) {
+                return;
+            }
+
+            JoystickVal = GetADCResult(ADC0);
+            DisplayUpdateNeeded = 1;
+        }
+
+        StartADC(ADC0);
+        JoystickIsReading = 1;
+    }
+}
 
 FSMState NextStateAlgorithm(void *FSM) {
     FSMType * FSM_l = (FSMType *) FSM;
