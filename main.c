@@ -85,7 +85,7 @@ Timer_TimerConfig TimerG8TimerConfig =
 Timer_InterruptConfig TimerG8InterruptConfig = 
 {
     .imask = GPTIMER_CPU_INT_IMASK_Z_SET,
-    .priority = 2, // so this has lower priority than note duration interrupt
+    .priority = 2, // priority 2 so this has lower priority than note duration interrupt
     .IRQnum = TIMG8_INT_IRQn
 };
 
@@ -96,6 +96,9 @@ ADC_Config JoystickADCConfig =
     .ClockFrequency = 32000000
 };
 
+volatile uint32_t Recording = FALSE;
+volatile uint32_t SampleIndex = 0;
+uint16_t RecordedMovement[] // look at this more?
 
 #pragma endregion TimerConfig
 
@@ -183,8 +186,13 @@ void DisplayPlayer(const FSMType *FSM) {
 //      Vertical movement (Y) is J3.26 on boosterpack, PA18 on launcpad
 //      Horizontal movement (X) is J1.2 on boosterpack, PA25 on launchpad. Use either G12 or A0 timer
 
-
-
+void RecordSample(void *CallbackObject) {
+    if ((TIMG8->CPU_INT.IIDX == GPTIMER_CPU_INT_IIDX_STAT_Z) && Recording) {
+        RecordedMovement[SampleIndex] = ReadADC(ADC0);
+        SampleIndex++;
+        
+    }
+}
 
 FSMState NextStateAlgorithm(void *FSM) {
     FSMType * FSM_l = (FSMType *) FSM;
